@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hanger Games</title>
+<style>
+:root{--yellow:#FFFDD0;--pink:#E6C7C2;--army:#4B5320;--olive:#323417;--white:#FFFFFF;--ink:#323417;--bg:#FFFFFF;--soft:#f7efe9;--line:#d9c6bf;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#FFFDD0;--bg:#23240f;--soft:#323417;--line:#4B5320;color-scheme:dark}}
+:root[data-theme="dark"]{--ink:#FFFDD0;--bg:#23240f;--soft:#323417;--line:#4B5320;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Helvetica,"Helvetica Neue",Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--yellow)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--yellow);display:flex;justify-content:flex-end;gap:1.4rem;padding:.55rem 1.2rem;overflow-x:auto}
+nav a{color:var(--army);text-decoration:none;font-weight:700;letter-spacing:.06em;font-size:.9rem;white-space:nowrap}
+nav a.on{color:var(--olive);border-bottom:2px solid var(--olive)}
+.serif{font-family:"Times New Roman MT Condensed","Times New Roman",Times,serif;font-style:italic}
+.logo{font-size:clamp(3rem,10vw,6.5rem);line-height:.9;margin:0;font-weight:400;letter-spacing:-.02em;color:var(--pink)}
+.logo .serif{display:inline-block;background:var(--yellow);color:var(--olive);padding:0 .25em}
+main{max-width:1100px;margin:auto;padding:1.5rem 1.2rem 4rem}
+section{display:none}section.show{display:block}
+#home{margin:-1.5rem -1.2rem 0;padding:4rem 1.5rem;background:var(--army);color:var(--white);text-align:center;min-height:70vh}
+.tag{display:inline-block;background:var(--yellow);color:var(--olive);padding:.2rem .8rem;transform:rotate(-2deg);margin-top:1.5rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;max-width:850px;margin:3rem auto 0;text-align:left}
+.steps div{border:2px solid var(--pink);border-radius:14px;padding:1rem}
+h2{font-family:"Times New Roman",serif;font-style:italic;font-size:2.4rem;font-weight:400;margin:.2rem 0 1rem}
+button,.btn{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:.55rem 1.2rem;background:var(--army);color:var(--white);font-weight:700}
+button.ghost{background:transparent;color:var(--ink);border:2px solid var(--army)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c0567a;outline-offset:2px}
+input,select{font:inherit;padding:.5rem .7rem;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1rem}
+.card{border:3px solid var(--pink);border-radius:14px;padding:.5rem;background:var(--soft);text-align:center}
+.pic{aspect-ratio:1;border-radius:8px;background:var(--white) center/contain no-repeat;display:grid;place-items:center;color:var(--army);font-weight:700;padding:.4rem}
+.card small{display:block;opacity:.8}
+.x{background:none;color:var(--ink);padding:.1rem .5rem;font-size:.85rem;text-decoration:underline}
+.stage{display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:start}
+.podium{display:flex;flex-direction:column;align-items:center;gap:0}
+.slot{display:flex;align-items:center;gap:.6rem}
+.slot .pic{width:150px;border:1px solid var(--line);border-radius:0}
+.arrow{background:#d14d7c;width:2.4rem;height:2.4rem;padding:0;border-radius:50%}
+.base{width:240px;height:40px;border-radius:50%;background:linear-gradient(90deg,#8b1538,#e8728f,#8b1538);margin-top:-14px}
+.saved{display:grid;gap:.6rem;min-width:260px}
+.out{display:flex;align-items:center;gap:.5rem;border:2px solid var(--pink);border-radius:12px;padding:.5rem}
+.out .mini{width:38px;height:38px;border-radius:6px;background:var(--white) center/contain no-repeat;font-size:.6rem;display:grid;place-items:center}
+.out b{flex:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
+.stats ol{padding-left:1.2rem;margin:0}
+.big{font-size:3rem;font-family:"Times New Roman",serif}
+.empty{padding:2rem;border:2px dashed var(--line);border-radius:14px;text-align:center}
+#profile{margin:-1.5rem -1.2rem 0;padding:4rem 1.2rem 3rem;background:var(--pink);min-height:80vh}
+.fwrap{position:relative;max-width:950px;margin:2rem auto 0;isolation:isolate}
+.kraft{position:absolute;inset:-22px 4% auto 6%;height:120px;background:#c69a5c;transform:rotate(-1.5deg);z-index:-1}
+.paper{position:absolute;inset:-40px 2% auto 20%;height:140px;background:#fbfaf5;transform:rotate(2deg);z-index:-2}
+.folder{position:relative;background:#f5efb8;border-radius:0 18px 18px 18px;padding:3.5rem 2rem;display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:center;min-height:460px;color:#111}
+.folder::before{content:"";position:absolute;top:-28px;left:0;width:32%;height:30px;background:#f5efb8;border-radius:16px 16px 0 0}
+.polaroid{background:#f3f1ea;padding:14px 14px 4px;width:min(270px,70vw);transform:rotate(-6deg);box-shadow:2px 5px 12px rgba(0,0,0,.2);position:relative;margin:auto}
+.polaroid::before{content:"";position:absolute;top:-10px;left:-30px;width:100px;height:34px;transform:rotate(-38deg);background:repeating-linear-gradient(45deg,#7d8257 0 4px,#d4d5b4 4px 8px);opacity:.9}
+.ph{display:block;aspect-ratio:1;cursor:pointer;background:radial-gradient(ellipse 30% 9% at 45% 25%,#fff 98%,transparent),linear-gradient(transparent 64%,#8ea332 64%),linear-gradient(#c6e4fa,#eef7fd);background-size:cover;background-position:center}
+.pname{font-family:"Times New Roman",serif;font-style:italic;font-size:2.3rem;text-align:center;background:none;border:0;width:100%;color:#111;padding:.2rem 0}
+.plinks{text-align:center}
+.plinks a{font-family:"Times New Roman MT Condensed","Times New Roman",serif;font-style:italic;font-size:clamp(2.2rem,5vw,3.6rem);color:#111;display:block;margin:1.2rem 0}
+@media (max-width:700px){.stage{grid-template-columns:1fr}.slot .pic{width:120px}.folder{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+<a href="#home">home</a><a href="#closet">wardrobe</a><a href="#creator">outfit creator</a><a href="#calendar">calendar</a><a href="#stats">analytics</a><a href="#profile">profile</a>
+</nav>
+<main>
+<section id="home">
+<h1 class="logo">HANGER<br><span class="serif">games</span></h1>
+<p class="tag">how to go from chopped and outdated to slay and serve</p>
+<div class="steps">
+<div><strong>Build your closet</strong><br>Snap and upload what you already own, sorted by category.</div>
+<div><strong>Play dress-up</strong><br>Flip through tops, bottoms and shoes, or hit shuffle for a surprise fit.</div>
+<div><strong>Plan and track</strong><br>Put outfits on your calendar and see what you actually wear.</div>
+</div>
+<p style="margin-top:2.5rem"><a class="btn" href="#closet" style="background:var(--yellow);color:var(--olive)">Open my wardrobe</a></p>
+</section>
+
+<section id="closet">
+<h2>my wardrobe</h2>
+<div class="row">
+<input id="iName" placeholder="Item name" aria-label="Item name">
+<select id="iCat" aria-label="Category"></select>
+<input id="iPrice" type="number" min="0" placeholder="Price ₱" aria-label="Price in pesos" style="width:110px">
+<input id="iImg" type="file" accept="image/jpeg,image/png" aria-label="Photo">
+<button id="addBtn">Add item</button>
+</div>
+<div class="row"><label>Show <select id="filter" aria-label="Filter category"></select></label><span id="msg" role="status"></span></div>
+<div class="grid" id="closetGrid"></div>
+</section>
+
+<section id="creator">
+<h2>outfit creator</h2>
+<div class="stage">
+<div class="podium" id="podium"></div>
+<div>
+<div class="row"><button id="shuffle" class="ghost">Shuffle</button><input id="oName" placeholder="Outfit name" aria-label="Outfit name"><button id="saveOut">Save outfit</button></div>
+<div class="saved" id="savedList"></div>
+</div>
+</div>
+</section>
+
+<section id="calendar">
+<h2>outfit calendar</h2>
+<div class="row"><input type="date" id="pDate" aria-label="Date"><select id="pOut" aria-label="Outfit"></select><button id="planBtn">Plan outfit</button></div>
+<div class="saved" id="planList"></div>
+</section>
+
+<section id="stats">
+<h2>wardrobe analytics</h2>
+<div class="stats" id="statBox"></div>
+</section>
+<section id="profile">
+<div class="fwrap"><div class="paper"></div><div class="kraft"></div>
+<div class="folder">
+<div class="polaroid"><label class="ph" id="pPhoto" for="pFile" title="Change profile photo"></label><input type="file" id="pFile" accept="image/jpeg,image/png" hidden><input class="pname" id="pName" placeholder="your name" aria-label="Your name"></div>
+<div class="plinks"><a href="#creator">outfits saved</a><a href="#closet">outfit items</a><a href="#calendar">outfit calendar</a></div>
+</div></div>
+</section>
+</main>
+<script>
+const CATS=["Top","Bottom","Shoes","Outerwear","Accessory"],SLOTS=["Top","Bottom","Shoes"];
+let S={items:[
+{id:1,name:"Graphic off-shoulder tee",cat:"Top",price:450,wears:3},
+{id:2,name:"Green cut-out polo",cat:"Top",price:690,wears:1},
+{id:3,name:"Denim jorts",cat:"Bottom",price:800,wears:5},
+{id:4,name:"Denim mini skirt",cat:"Bottom",price:550,wears:0},
+{id:5,name:"Chunky sneakers",cat:"Shoes",price:3200,wears:6},
+{id:6,name:"Platform loafers",cat:"Shoes",price:2100,wears:2},
+{id:7,name:"Navy cap",cat:"Accessory",price:900,wears:1}],outfits:[],plans:[],next:8};
+try{const d=localStorage.getItem("hg");if(d)S=JSON.parse(d)}catch(e){}
+const save=()=>{try{localStorage.setItem("hg",JSON.stringify(S))}catch(e){say("Storage is full. Remove an item or use smaller photos.")}};
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const item=id=>S.items.find(i=>i.id==id);
+const pic=(i,cls="pic")=>`<div class="${cls}" role="img" aria-label="${esc(i.name)}" style="${i.img?`background-image:url(${i.img})`:""}">${i.img?"":esc(i.name)}</div>`;
+const say=t=>{$("msg").textContent=t};
+$("iCat").innerHTML=CATS.map(c=>`<option>${c}</option>`).join("");
+$("filter").innerHTML="<option>All</option>"+$("iCat").innerHTML;
+let pick={};
+
+function shrink(file){return new Promise((ok,no)=>{if(!/^image\/(jpeg|png)$/.test(file.type))return no();const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),k=Math.min(1,320/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.75))};im.onerror=no;im.src=URL.createObjectURL(file)})}
+
+$("addBtn").onclick=async()=>{const n=$("iName").value.trim();if(!n)return say("Add a name for the item first.");
+let img=null,f=$("iImg").files[0];if(f){try{img=await shrink(f)}catch(e){return say("That file isn't a JPG or PNG. Choose a photo and try again.")}}
+S.items.push({id:S.next++,name:n,cat:$("iCat").value,price:+$("iPrice").value||0,wears:0,img});save();
+$("iName").value=$("iPrice").value="";$("iImg").value="";say(`Added ${n}.`);render()};
+$("filter").onchange=renderCloset;
+
+function renderCloset(){const f=$("filter").value,list=S.items.filter(i=>f=="All"||i.cat==f);
+$("closetGrid").innerHTML=list.length?list.map(i=>`<div class="card">${pic(i)}<strong>${esc(i.name)}</strong><small>${i.cat} · worn ${i.wears}×</small><button class="x" data-del="${i.id}">Remove</button></div>`).join(""):`<div class="empty">Nothing here yet. Add your first piece above.</div>`}
+$("closetGrid").onclick=e=>{const id=e.target.dataset.del;if(!id)return;S.items=S.items.filter(i=>i.id!=id);S.outfits.forEach(o=>o.items=o.items.filter(x=>x!=id));save();render()};
+
+function inCat(c){return S.items.filter(i=>i.cat==c)}
+function renderPodium(){$("podium").innerHTML=SLOTS.map(c=>{const l=inCat(c);if(!l.length)return`<div class="slot"><div class="pic">No ${c.toLowerCase()} yet</div></div>`;
+if(!l.some(i=>i.id==pick[c]))pick[c]=l[0].id;
+return`<div class="slot"><button class="arrow" data-c="${c}" data-d="-1" aria-label="Previous ${c}">◀</button>${pic(item(pick[c]))}<button class="arrow" data-c="${c}" data-d="1" aria-label="Next ${c}">▶</button></div>`}).join("")+`<div class="base"></div>`}
+$("podium").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;const l=inCat(b.dataset.c),i=l.findIndex(x=>x.id==pick[b.dataset.c]);pick[b.dataset.c]=l[(i+ +b.dataset.d+l.length)%l.length].id;renderPodium()};
+$("shuffle").onclick=()=>{SLOTS.forEach(c=>{const l=inCat(c);if(l.length)pick[c]=l[Math.floor(Math.random()*l.length)].id});renderPodium()};
+$("saveOut").onclick=()=>{const ids=SLOTS.map(c=>pick[c]).filter(id=>item(id));if(!ids.length)return;
+S.outfits.push({id:S.next++,name:$("oName").value.trim()||"Fit #"+(S.outfits.length+1),items:ids,fav:false});$("oName").value="";save();render()};
+
+function outRow(o,extra){return`<div class="out">${o.items.map(id=>item(id)).filter(Boolean).map(i=>pic(i,"mini")).join("")}<b>${esc(o.name)}</b>${extra}</div>`}
+function renderSaved(){const l=[...S.outfits].sort((a,b)=>b.fav-a.fav);
+$("savedList").innerHTML=l.length?l.map(o=>outRow(o,`<button class="x" data-fav="${o.id}" aria-label="Favorite">${o.fav?"♥":"♡"}</button><button class="x" data-rm="${o.id}">Remove</button>`)).join(""):`<div class="empty">Saved outfits show up here.</div>`;
+$("pOut").innerHTML=S.outfits.map(o=>`<option value="${o.id}">${esc(o.name)}</option>`).join("")||"<option value=''>Save an outfit first</option>"}
+$("savedList").onclick=e=>{const d=e.target.dataset;if(d.fav){const o=S.outfits.find(o=>o.id==d.fav);o.fav=!o.fav}else if(d.rm){S.outfits=S.outfits.filter(o=>o.id!=d.rm);S.plans=S.plans.filter(p=>p.out!=d.rm)}else return;save();render()};
+
+$("pDate").valueAsDate=new Date();
+$("planBtn").onclick=()=>{const out=$("pOut").value,date=$("pDate").value;if(!out||!date)return;S.plans=S.plans.filter(p=>p.date!=date);S.plans.push({date,out:+out,worn:false});save();render()};
+function renderPlans(){const l=S.plans.filter(p=>S.outfits.some(o=>o.id==p.out)).sort((a,b)=>a.date.localeCompare(b.date));
+$("planList").innerHTML=l.length?l.map(p=>{const o=S.outfits.find(o=>o.id==p.out),d=new Date(p.date+"T00:00").toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});
+return outRow({...o,name:d+": "+o.name},p.worn?"<small>Worn ✓</small>":`<button class="x" data-worn="${p.date}">Mark worn</button>`)}).join(""):`<div class="empty">Pick a date and an outfit to plan your week.</div>`}
+$("planList").onclick=e=>{const d=e.target.dataset.worn;if(!d)return;const p=S.plans.find(p=>p.date==d);p.worn=true;S.outfits.find(o=>o.id==p.out).items.forEach(id=>{const i=item(id);if(i)i.wears++});save();render()};
+
+function renderStats(){const by=[...S.items].sort((a,b)=>b.wears-a.wears),cpw=i=>i.wears?"₱"+(i.price/i.wears).toFixed(0)+"/wear":"not worn yet";
+const li=l=>l.length?`<ol>${l.map(i=>`<li>${esc(i.name)}: ${i.wears}× (${cpw(i)})</li>`).join("")}</ol>`:"<p>No items yet.</p>";
+$("statBox").innerHTML=`<div class="card"><div class="big">${S.items.length}</div>items in your closet</div><div class="card"><div class="big">${S.outfits.length}</div>saved outfits</div>
+<div class="card" style="text-align:left"><strong>Most worn</strong>${li(by.slice(0,5))}</div><div class="card" style="text-align:left"><strong>Least worn</strong>${li(by.slice(-5).reverse())}</div>`}
+
+function renderProfile(){$("pName").value=S.name||"";$("pPhoto").style.backgroundImage=S.photo?`url(${S.photo})`:""}
+$("pName").onchange=()=>{S.name=$("pName").value.trim();save()};
+$("pFile").onchange=async()=>{const f=$("pFile").files[0];if(!f)return;try{S.photo=await shrink(f);save();renderProfile()}catch(e){}};
+function render(){renderCloset();renderPodium();renderSaved();renderPlans();renderStats();renderProfile()}
+function route(){const v=["home","closet","creator","calendar","stats","profile"].includes(location.hash.slice(1))?location.hash.slice(1):"home";
+document.querySelectorAll("section").forEach(s=>s.classList.toggle("show",s.id==v));document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.hash=="#"+v))}
+addEventListener("hashchange",route);render();route();
+</script>
+</body>
+</html>
